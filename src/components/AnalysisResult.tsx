@@ -40,9 +40,29 @@ const AnalysisResult = ({ analysis, recyclable, imageUrl }: AnalysisResultProps)
         />
       </div>
 
-      <div className="prose prose-sm max-w-none">
-        <div className="bg-muted/50 rounded-lg p-4 whitespace-pre-wrap">
-          {analysis}
+      <div className="bg-muted/50 rounded-lg p-4">
+        <div className="space-y-3 text-sm leading-relaxed">
+          {analysis.split('\n').map((line, index) => {
+            // Remove markdown asterisks and format the text
+            const cleanLine = line
+              .replace(/\*\*/g, '')
+              .replace(/\*/g, '')
+              .trim();
+            
+            if (!cleanLine) return null;
+            
+            // Check if it's a numbered section
+            const isNumberedSection = /^\d+\./.test(cleanLine);
+            
+            return (
+              <p 
+                key={index} 
+                className={`${isNumberedSection ? 'font-semibold text-foreground mt-2' : 'text-muted-foreground ml-4'}`}
+              >
+                {cleanLine}
+              </p>
+            );
+          })}
         </div>
       </div>
 
