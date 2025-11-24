@@ -186,7 +186,28 @@ const VoiceAssistant = () => {
                     : 'bg-muted'
                 }`}
               >
-                {message.content}
+                {message.role === 'user' ? (
+                  message.content
+                ) : (
+                  <div className="space-y-2 text-sm">
+                    {message.content.split('\n').map((line, lineIndex) => {
+                      const cleanLine = line.replace(/\*\*/g, '').replace(/\*/g, '').trim();
+                      if (!cleanLine) return null;
+                      
+                      const isNumbered = /^\d+\./.test(cleanLine);
+                      const isBullet = /^[-•]/.test(cleanLine);
+                      
+                      return (
+                        <p 
+                          key={lineIndex}
+                          className={`${isNumbered || isBullet ? 'font-medium' : ''}`}
+                        >
+                          {cleanLine}
+                        </p>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             </div>
           ))}
