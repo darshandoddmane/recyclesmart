@@ -86,9 +86,10 @@ serve(async (req) => {
     console.log('Analysis complete:', analysis);
 
     // Determine if recyclable based on analysis
-    const recyclable = analysis.toLowerCase().includes('yes') || 
-                      analysis.toLowerCase().includes('recyclable') && 
-                      !analysis.toLowerCase().includes('not recyclable');
+    const lowerAnalysis = analysis.toLowerCase();
+    const recyclable = !lowerAnalysis.includes('not recyclable') && 
+                      !lowerAnalysis.includes('no.') &&
+                      (lowerAnalysis.includes('yes') || lowerAnalysis.includes('recyclable'));
 
     // Store in database
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
