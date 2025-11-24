@@ -1,0 +1,7 @@
+project_id = "qttswxidajxhabfnewto"
+
+[functions.analyze-recyclability]
+verify_jwt = false
+
+[functions.voice-chat]
+verify_jwt = false
